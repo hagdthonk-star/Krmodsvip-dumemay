@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KR MODS - VIP MENU</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CẤU HÌNH GIAO DIỆN --- */
+        :root {
+            --primary-color: #ff0000;
+            --bg-color: #050505;
+            --text-color: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at center, #2a0000 0%, #000000 100%);
+            color: var(--text-color);
+            font-family: 'Orbitron', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .scanlines {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 2px, 3px 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* --- MÀN HÌNH ĐĂNG NHẬP --- */
+        #login-screen {
+            z-index: 10;
+            width: 100%;
+            max-width: 400px;
+            padding: 30px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid var(--primary-color);
+            border-radius: 10px;
+            box-shadow: 0 0 20px var(--primary-color);
+            transition: all 0.3s ease;
+        }
+
+        .wolf-logo svg {
+            width: 120px;
+            height: 120px;
+            fill: var(--primary-color);
+            filter: drop-shadow(0 0 10px red);
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin: 0 0 20px 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px var(--primary-color);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            background: rgba(50, 0, 0, 0.5);
+            border: 1px solid var(--primary-color);
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input[type="text"]:focus {
+            box-shadow: 0 0 15px var(--primary-color);
+            background: rgba(80, 0, 0, 0.7);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-color);
+            color: black;
+            font-weight: 900;
+            font-family: 'Orbitron', sans-serif;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 18px;
+            transition: 0.3s;
+            clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+        }
+
+        .btn-login:hover {
+            background: white;
+            box-shadow: 0 0 20px white;
+        }
+
+        .status-msg {
+            margin-top: 15px;
+            font-size: 12px;
+            color: #ff4444;
+            min-height: 20px;
+        }
+
+        /* --- STYLE CHO PHẦN BÁO LỖI DEVICE --- */
+        .error-box {
+            display: none;
+            text-align: left;
+            background: rgba(20, 0, 0, 0.8);
+            border: 1px dashed red;
+            padding: 15px;
+            margin-top: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            color: #ff4444;
+            animation: glitch 0.3s infinite;
+        }
+
+        .error-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: red;
+            text-align: center;
+            margin-bottom: 10px;
+            animation: blink 0.5s infinite;
+        }
+
+        .device-info-line {
+            margin-bottom: 5px;
+            border-bottom: 1px solid #330000;
+            padding-bottom: 2px;
+        }
+        
+        .device-val {
+            color: white;
+            float: right;
+        }
+
+        @keyframes pulse {
+            0% { filter: drop-shadow(0 0 5px red); }
+            50% { filter: drop-shadow(0 0 20px red); }
+            100% { filter: drop-shadow(0 0 5px red); }
+        }
+
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        /* --- MỤC MENU BỊ ẨN (VÌ LỖI) --- */
+        #main-menu { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="scanlines"></div>
+
+    <div id="login-screen">
+        <div class="wolf-logo">
+            <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                <path d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256 256-114.6 256-256S397.4 0 256 0zM164.8 387.7c-9.3-4.5-16.7-12.7-20.7-22.3-4-9.6-3.8-20.4 0.6-29.8 4.4-9.4 12.3-16.7 22.1-20.4l82.6-31.2c5.9-2.2 12.3-2.2 18.2 0l82.6 31.2c9.8 3.7 17.7 11 22.1 20.4 4.4 9.4 4.6 20.2 0.6 29.8-4 9.6-11.4 17.8-20.7 22.3l-82.6 40.2c-2.9 1.4-6.1 2.1-9.3 2.1s-6.4-0.7-9.3-2.1l-82.6-40.2zM256 295.6l-57.8 21.8 57.8 28.1 57.8-28.1-57.8-21.8zM368.6 156.4L276 191.5c-6.1 2.3-12.7 2.3-18.8 0l-92.6-35.1c-16.3-6.2-25.1-24.1-19.8-40.8 5.3-16.7 22.5-26 39.5-21l85 25 85-25c17-5 34.2 4.3 39.5 21 5.3 16.7-3.5 34.6-19.8 40.8z"/> 
+                <path d="M128 256l-48 96h96l-48-96zm256 0l-48 96h96l-48-96z"/>
+            </svg>
+        </div>
+        
+        <div id="login-form-content">
+            <h1>KR MODS</h1>
+            <div class="input-group">
+                <input type="text" id="key-input" placeholder="NHẬP KEY ĐỂ KÍCH HOẠT">
+            </div>
+            <button class="btn-login" onclick="triggerError()">ĐĂNG NHẬP</button>
+            <div class="status-msg" id="status-msg"></div>
+        </div>
+
+        <div id="error-display" class="error-box">
+            <div class="error-title">⚠ FILE ERROR DEVICE ⚠</div>
+            <div id="device-details">
+                </div>
+            <div style="text-align: center; margin-top: 10px; color: yellow;">
+                SYSTEM HALTED. <br> CONTACT ADMIN.
+            </div>
+        </div>
+    </div>
+
+   <script>
+        function playSound(type) {
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) return;
+                const ctx = new AudioContext();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                
+                if (type == 'error') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(100, ctx.currentTime);
+                    osc.frequency.linearRampToValueAtTime(50, ctx.currentTime + 0.3);
+                    gain.gain.setValueAtTime(0.5, ctx.currentTime);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.3);
+                } else {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(800, ctx.currentTime);
+                    gain.gain.setValueAtTime(0.1, ctx.currentTime);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.1);
+                }
+            } catch (e) {}
+        }
+
+        function triggerError() {
+            const input = document.getElementById('key-input').value;
+            const status = document.getElementById('status-msg');
+            const btn = document.querySelector('.btn-login');
+
+            if(!input) {
+                status.textContent = "VUI LÒNG NHẬP KEY!";
+                return;
+            }
+
+            // 1. Giả vờ đang kết nối
+            playSound('click');
+            status.textContent = "ĐANG KẾT NỐI SERVER...";
+            status.style.color = "yellow";
+            btn.disabled = true;
+            btn.style.opacity = "0.7";
+
+            setTimeout(() => {
+                status.textContent = "XÁC THỰC THIẾT BỊ...";
+            }, 1000);
+
+            setTimeout(() => {
+                // 2. KÍCH HOẠT LỖI
+                playSound('error');
+                
+                // Ẩn form nhập, hiện bảng lỗi
+                document.getElementById('login-form-content').style.display = 'none';
+                const errorBox = document.getElementById('error-display');
+                errorBox.style.display = 'block';
+
+                // Lấy thông tin thiết bị thật
+                const ua = navigator.userAgent;
+                const screenRes = window.screen.width + "x" + window.screen.height;
+                const cores = navigator.hardwareConcurrency || "Unknown";
+                const mem = navigator.deviceMemory ? navigator.deviceMemory + "GB" : "Unknown";
+                const platform = navigator.platform;
+                
+                // Tạo ID giả cho ngầu
+                const fakeID = "ID-" + Math.random().toString(36).substr(2, 9).toUpperCase();
+
+                // Chèn vào HTML
+                document.getElementById('device-details').innerHTML = `
+                    <div class="device-info-line">CODE: <span class="device-val">0xERROR_403</span></div>
+                    <div class="device-info-line">OS: <span class="device-val">${platform}</span></div>
+                    <div class="device-info-line">CORES: <span class="device-val">${cores}</span></div>
+                    <div class="device-info-line">RAM: <span class="device-val">${mem}</span></div>
+                    <div class="device-info-line">SCREEN: <span class="device-val">${screenRes}</span></div>
+                    <div class="device-info-line">HWID: <span class="device-val">${fakeID}</span></div>
+                    <div style="margin-top:5px; color:#888; font-size:9px; word-break:break-all;">${ua}</div>
+                `;
+
+                // Rung màn hình
+                document.body.style.animation = "shake 0.5s infinite";
+
+            }, 2500);
+        }
+
+        // CSS rung lắc mạnh khi lỗi
+        const styleSheet = document.createElement("style");
+        styleSheet.innerText = `
+            @keyframes shake {
+                0% { transform: translate(1px, 1px) rotate(0deg); }
+                10% { transform: translate(-1px, -2px) rotate(-1deg); }
+                20% { transform: translate(-3px, 0px) rotate(1deg); }
+                30% { transform: translate(3px, 2px) rotate(0deg); }
+                40% { transform: translate(1px, -1px) rotate(1deg); }
+                50% { transform: translate(-1px, 2px) rotate(-1deg); }
+                60% { transform: translate(-3px, 1px) rotate(0deg); }
+                70% { transform: translate(3px, 1px) rotate(-1deg); }
+                80% { transform: translate(-1px, -1px) rotate(1deg); }
+                90% { transform: translate(1px, 2px) rotate(0deg); }
+                100% { transform: translate(1px, -2px) rotate(-1deg); }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+    </script>
+</body>
+</html>
